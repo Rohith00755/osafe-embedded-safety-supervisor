@@ -6,6 +6,14 @@ O-SAFE is a portfolio prototype exploring fault-aware communication between a QN
 
 > **Status:** Host-buildable prototype. It is not a deployed or certified automotive safety system. Vehicle/actuator integration, QNX target validation, timing guarantees, and safety certification are not claimed.
 
+![O-SAFE workflow. TCP messages to C++ supervisor to Diagnostics](docs/workflow.svg)
+
+## What happens when a heartbeat stops?
+
+Keep the TCP connection open and pause heartbeats beyond the timeout. Expect `DEGRADED`. In a separate run, send a valid `ALERT` and look for `FAULT`.
+
+**Verification** — The [Linux tests](#build-and-test-on-linux) exercise the parser. The two timing and state checks above are manual. QNX and vehicle validation remain open.
+
 ## Architecture
 
 ```mermaid
